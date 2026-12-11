@@ -40,6 +40,34 @@
     }).join('');
   }
 
+  /* ---------- animated stat counters ---------- */
+  function initCounters() {
+    const els = $$('.stat-number');
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const animate = (el) => {
+      const target = Number(el.dataset.target || 0);
+      if (reduce || !Number.isFinite(target)) { el.textContent = target; return; }
+      const duration = 1300;
+      const start = performance.now();
+      const tick = (now) => {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased);
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          animate(e.target);
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    els.forEach((el) => obs.observe(el));
+  }
+
   function render(content) {
     const site = content.site || {};
 
@@ -94,6 +122,20 @@
     const interests = $('#aboutInterests');
     if (interests) {
       interests.innerHTML = (site.aboutInterests || []).map((i) => `<li>${esc(i)}</li>`).join('');
+    }
+
+    // Stats strip — only real numbers (value > 0) are shown
+    const statsBand = $('#stats');
+    const statsGrid = $('#statsGrid');
+    if (statsBand && statsGrid) {
+      const visible = (content.stats || []).filter((st) => Number(st.value) > 0 && st.label);
+      statsBand.hidden = visible.length === 0;
+      statsGrid.innerHTML = visible.map((st) => `
+        <div class="stat-item">
+          <div class="stat-number" data-target="${Number(st.value)}">0</div>
+          <div class="stat-label">${esc(st.label)}</div>
+        </div>`).join('');
+      if (visible.length) initCounters();
     }
 
     // Contact details
@@ -180,6 +222,20 @@
         </article>`).join('');
     }
 
+    // Process (How I Work) — hidden if the owner removes all steps
+    const processSection = $('#process');
+    const processGrid = $('#processGrid');
+    if (processSection && processGrid) {
+      const steps = content.process || [];
+      processSection.hidden = steps.length === 0;
+      processGrid.innerHTML = steps.map((s, i) => `
+        <article class="process-card reveal">
+          <div class="process-num" aria-hidden="true">${i + 1}</div>
+          <h3>${esc(s.title)}</h3>
+          <p>${esc(s.description)}</p>
+        </article>`).join('');
+    }
+
     // Skills — only skills the owner has added are shown
     const skillsGrid = $('#skillsGrid');
     if (skillsGrid) {
@@ -213,6 +269,36 @@
           </div>
         </article>`;
       }).join('');
+    }
+
+    // Testimonials — section hidden until real testimonials are added
+    const testiSection = $('#testimonials');
+    const testiGrid = $('#testimonialsGrid');
+    if (testiSection && testiGrid) {
+      const list = (content.testimonials || []).filter((t) => t.quote && t.name);
+      testiSection.hidden = list.length === 0;
+      testiGrid.innerHTML = list.map((t) => `
+        <article class="testimonial-card reveal">
+          <div class="testimonial-mark" aria-hidden="true">“</div>
+          <p class="testimonial-quote">${esc(t.quote)}</p>
+          <div class="testimonial-who">
+            <strong>${esc(t.name)}</strong>
+            ${t.role ? `<span>${esc(t.role)}</span>` : ''}
+          </div>
+        </article>`).join('');
+    }
+
+    // FAQ — hidden if the owner removes all questions
+    const faqSection = $('#faq');
+    const faqList = $('#faqList');
+    if (faqSection && faqList) {
+      const qs = (content.faq || []).filter((q) => q.question);
+      faqSection.hidden = qs.length === 0;
+      faqList.innerHTML = qs.map((q) => `
+        <details class="faq-item">
+          <summary>${esc(q.question)}</summary>
+          <p>${esc(q.answer || '')}</p>
+        </details>`).join('');
     }
 
     // Re-run reveal observer for dynamically added cards

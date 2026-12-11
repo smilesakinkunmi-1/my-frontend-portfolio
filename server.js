@@ -185,6 +185,27 @@ function validateContent(input) {
       url: clean(s.url, 2000),
       icon: clean(s.icon, 40) || 'link',
     })).filter(s => s.platform && s.url).slice(0, 20) : [],
+    process: Array.isArray(input.process) ? input.process.map(s => ({
+      id: clean(s.id, 80) || uid(),
+      title: clean(s.title, 160),
+      description: clean(s.description, 600),
+    })).filter(s => s.title).slice(0, 12) : [],
+    faq: Array.isArray(input.faq) ? input.faq.map(q => ({
+      id: clean(q.id, 80) || uid(),
+      question: clean(q.question, 300),
+      answer: clean(q.answer, 1200),
+    })).filter(q => q.question).slice(0, 30) : [],
+    testimonials: Array.isArray(input.testimonials) ? input.testimonials.map(t => ({
+      id: clean(t.id, 80) || uid(),
+      quote: clean(t.quote, 800),
+      name: clean(t.name, 120),
+      role: clean(t.role, 160),
+    })).filter(t => t.quote && t.name).slice(0, 30) : [],
+    stats: Array.isArray(input.stats) ? input.stats.map(st => ({
+      id: clean(st.id, 80) || uid(),
+      value: Math.max(0, Math.min(999999, parseInt(st.value, 10) || 0)),
+      label: clean(st.label, 120),
+    })).filter(st => st.label).slice(0, 8) : [],
   };
   if (!data.site.name) errors.push('Name is required.');
   if (data.site.email && !isEmail(data.site.email)) errors.push('Contact email is not a valid email address.');

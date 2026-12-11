@@ -46,8 +46,10 @@
       <nav class="sidebar-nav" aria-label="Dashboard sections">
         <button class="side-link active" data-tab="content">🏠 Home &amp; About</button>
         <button class="side-link" data-tab="services">🛠 Services</button>
+        <button class="side-link" data-tab="process">🧭 How I Work &amp; Stats</button>
         <button class="side-link" data-tab="skills">🧩 Skills</button>
         <button class="side-link" data-tab="projects">📁 Projects</button>
+        <button class="side-link" data-tab="faq">⭐ Testimonials &amp; FAQ</button>
         <button class="side-link" data-tab="contact">✉️ Contact &amp; Socials</button>
         <button class="side-link" data-tab="messages">💬 Messages <span class="badge" id="msgBadge" hidden>0</span></button>
         <button class="side-link" data-tab="settings">🔒 Settings</button>
@@ -134,6 +136,26 @@
           </div>
         </section>
 
+        <!-- HOW I WORK & STATS -->
+        <section class="tab-panel" id="tab-process" hidden>
+          <div class="card">
+            <div class="card-head">
+              <h2>How I Work — Process Steps</h2>
+              <button class="btn btn-primary" id="addProcessBtn">+ Add Step</button>
+            </div>
+            <p class="hint">Describe how you work with clients. Edit these steps or delete any of them.</p>
+            <div class="list-editor" id="processList"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h2>Stats Strip</h2>
+              <button class="btn btn-primary" id="addStatBtn">+ Add Stat</button>
+            </div>
+            <p class="hint">Numbers shown in the coloured strip under your introduction. Only enter <strong>real</strong> numbers — stats set to 0 are hidden from the website.</p>
+            <div class="list-editor" id="statsList"></div>
+          </div>
+        </section>
+
         <!-- SKILLS -->
         <section class="tab-panel" id="tab-skills" hidden>
           <div class="card">
@@ -155,6 +177,26 @@
             </div>
             <p class="hint">Each project needs a title, short description, image URL, technologies and links.</p>
             <div class="list-editor" id="projectsList"></div>
+          </div>
+        </section>
+
+        <!-- TESTIMONIALS & FAQ -->
+        <section class="tab-panel" id="tab-faq" hidden>
+          <div class="card">
+            <div class="card-head">
+              <h2>Testimonials</h2>
+              <button class="btn btn-primary" id="addTestimonialBtn">+ Add Testimonial</button>
+            </div>
+            <p class="hint">⭐ <strong>Only add real testimonials from real clients</strong> — never fake reviews. The section stays hidden on your website until you add at least one.</p>
+            <div class="list-editor" id="testimonialsList"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h2>Frequently Asked Questions</h2>
+              <button class="btn btn-primary" id="addFaqBtn">+ Add Question</button>
+            </div>
+            <p class="hint">Questions visitors often ask. Edit or delete the starter questions and add your own.</p>
+            <div class="list-editor" id="faqList"></div>
           </div>
         </section>
 

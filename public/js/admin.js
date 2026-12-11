@@ -7,7 +7,7 @@
   const uid = () => 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  let state = { site: {}, services: [], skills: [], projects: [], socials: [] };
+  let state = { site: {}, services: [], process: [], skills: [], projects: [], testimonials: [], faq: [], stats: [], socials: [] };
   let dirty = false;
 
   /* ---------- UI helpers ---------- */
@@ -90,7 +90,10 @@
   async function loadDraft() {
     const { data } = await api('/api/draft');
     if (!data.success) { banner(data.error || 'Failed to load content.', 'err'); return; }
-    state = Object.assign({ site: {}, services: [], skills: [], projects: [], socials: [] }, data.data || {});
+    state = Object.assign({
+      site: {}, services: [], process: [], skills: [], projects: [],
+      testimonials: [], faq: [], stats: [], socials: [],
+    }, data.data || {});
 
     // Fill site fields
     $$('[data-site]').forEach((el) => {
@@ -99,8 +102,12 @@
     $('#fInterests').value = (state.site.aboutInterests || []).join('\n');
 
     renderServices();
+    renderProcess();
+    renderStats();
     renderSkills();
     renderProjects();
+    renderTestimonials();
+    renderFaq();
     renderSocials();
     dirty = false;
     updateBadge();
@@ -137,6 +144,55 @@
           </div>
         </div>
       </div>`).join('') || '<p class="hint">No services yet. Click "Add Service" to create one.</p>';
+  }
+
+  /* ---------- process editor ---------- */
+  function renderProcess() {
+    const wrap = $('#processList');
+    wrap.innerHTML = state.process.map((s, i) => `
+      <div class="item-card" data-idx="${i}">
+        <div class="item-head">
+          <span class="drag">☰</span>
+          <strong>Step ${i + 1}</strong>
+          <span class="spacer"></span>
+          <button class="move-btn" data-move="up" title="Move up">↑</button>
+          <button class="move-btn" data-move="down" title="Move down">↓</button>
+          <button class="btn btn-danger btn-sm" data-del>Remove</button>
+        </div>
+        <div class="item-grid">
+          <div class="full">
+            <label class="mini-label">Step title</label>
+            <input data-f="title" value="${esc(s.title)}" maxlength="160" placeholder="e.g. Discovery & Planning" />
+          </div>
+          <div class="full">
+            <label class="mini-label">Description</label>
+            <textarea data-f="description" rows="2" maxlength="600" placeholder="What happens in this step…">${esc(s.description)}</textarea>
+          </div>
+        </div>
+      </div>`).join('') || '<p class="hint">No process steps yet. Click "Add Step" to create one (or leave empty to hide the section).</p>';
+  }
+
+  /* ---------- stats editor ---------- */
+  function renderStats() {
+    const wrap = $('#statsList');
+    wrap.innerHTML = state.stats.map((st, i) => `
+      <div class="item-card" data-idx="${i}">
+        <div class="item-head">
+          <strong>Stat ${i + 1}</strong>
+          <span class="spacer"></span>
+          <button class="btn btn-danger btn-sm" data-del>Remove</button>
+        </div>
+        <div class="item-grid">
+          <div>
+            <label class="mini-label">Number (0 = hidden)</label>
+            <input data-f="value" type="number" min="0" max="999999" value="${Number(st.value) || 0}" />
+          </div>
+          <div>
+            <label class="mini-label">Label</label>
+            <input data-f="label" value="${esc(st.label)}" maxlength="120" placeholder="e.g. Projects Completed" />
+          </div>
+        </div>
+      </div>`).join('') || '<p class="hint">No stats yet. Click "Add Stat" to create one.</p>';
   }
 
   /* ---------- skills editor ---------- */
@@ -208,6 +264,62 @@
       </div>`).join('') || '<p class="hint">No projects yet. Click "Add Project" to create one.</p>';
   }
 
+  /* ---------- testimonials editor ---------- */
+  function renderTestimonials() {
+    const wrap = $('#testimonialsList');
+    wrap.innerHTML = state.testimonials.map((t, i) => `
+      <div class="item-card" data-idx="${i}">
+        <div class="item-head">
+          <span class="drag">☰</span>
+          <strong>Testimonial ${i + 1}</strong>
+          <span class="spacer"></span>
+          <button class="move-btn" data-move="up" title="Move up">↑</button>
+          <button class="move-btn" data-move="down" title="Move down">↓</button>
+          <button class="btn btn-danger btn-sm" data-del>Remove</button>
+        </div>
+        <div class="item-grid">
+          <div class="full">
+            <label class="mini-label">What the client said</label>
+            <textarea data-f="quote" rows="3" maxlength="800" placeholder="The client's own words…">${esc(t.quote)}</textarea>
+          </div>
+          <div>
+            <label class="mini-label">Client name</label>
+            <input data-f="name" value="${esc(t.name)}" maxlength="120" placeholder="e.g. Jane Doe" />
+          </div>
+          <div>
+            <label class="mini-label">Role / Company (optional)</label>
+            <input data-f="role" value="${esc(t.role)}" maxlength="160" placeholder="e.g. CEO, Acme Ltd" />
+          </div>
+        </div>
+      </div>`).join('') || '<p class="hint">No testimonials yet — and that\'s fine! The section stays hidden on your website until you add a real one.</p>';
+  }
+
+  /* ---------- faq editor ---------- */
+  function renderFaq() {
+    const wrap = $('#faqList');
+    wrap.innerHTML = state.faq.map((q, i) => `
+      <div class="item-card" data-idx="${i}">
+        <div class="item-head">
+          <span class="drag">☰</span>
+          <strong>Question ${i + 1}</strong>
+          <span class="spacer"></span>
+          <button class="move-btn" data-move="up" title="Move up">↑</button>
+          <button class="move-btn" data-move="down" title="Move down">↓</button>
+          <button class="btn btn-danger btn-sm" data-del>Remove</button>
+        </div>
+        <div class="item-grid">
+          <div class="full">
+            <label class="mini-label">Question</label>
+            <input data-f="question" value="${esc(q.question)}" maxlength="300" placeholder="e.g. What services do you offer?" />
+          </div>
+          <div class="full">
+            <label class="mini-label">Answer</label>
+            <textarea data-f="answer" rows="3" maxlength="1200" placeholder="Your answer…">${esc(q.answer)}</textarea>
+          </div>
+        </div>
+      </div>`).join('') || '<p class="hint">No questions yet. Click "Add Question" to create one.</p>';
+  }
+
   /* ---------- socials editor ---------- */
   function renderSocials() {
     const wrap = $('#socialsList');
@@ -246,6 +358,20 @@
       description: $('[data-f="description"]', card).value.trim(),
     }));
   }
+  function collectProcess() {
+    state.process = $$('#processList .item-card').map((card) => ({
+      id: state.process[+card.dataset.idx]?.id || uid(),
+      title: $('[data-f="title"]', card).value.trim(),
+      description: $('[data-f="description"]', card).value.trim(),
+    }));
+  }
+  function collectStats() {
+    state.stats = $$('#statsList .item-card').map((card) => ({
+      id: state.stats[+card.dataset.idx]?.id || uid(),
+      value: Math.max(0, Math.min(999999, parseInt($('[data-f="value"]', card).value, 10) || 0)),
+      label: $('[data-f="label"]', card).value.trim(),
+    }));
+  }
   function collectSkills() {
     state.skills = $$('#skillsList .item-card').map((card) => ({
       id: state.skills[+card.dataset.idx]?.id || uid(),
@@ -264,6 +390,21 @@
       codeUrl: $('[data-f="codeUrl"]', card).value.trim(),
     }));
   }
+  function collectTestimonials() {
+    state.testimonials = $$('#testimonialsList .item-card').map((card) => ({
+      id: state.testimonials[+card.dataset.idx]?.id || uid(),
+      quote: $('[data-f="quote"]', card).value.trim(),
+      name: $('[data-f="name"]', card).value.trim(),
+      role: $('[data-f="role"]', card).value.trim(),
+    }));
+  }
+  function collectFaq() {
+    state.faq = $$('#faqList .item-card').map((card) => ({
+      id: state.faq[+card.dataset.idx]?.id || uid(),
+      question: $('[data-f="question"]', card).value.trim(),
+      answer: $('[data-f="answer"]', card).value.trim(),
+    }));
+  }
   function collectSocials() {
     state.socials = $$('#socialsList .item-card').map((card) => ({
       id: state.socials[+card.dataset.idx]?.id || uid(),
@@ -275,8 +416,12 @@
   function collectAll() {
     collectSite();
     collectServices();
+    collectProcess();
+    collectStats();
     collectSkills();
     collectProjects();
+    collectTestimonials();
+    collectFaq();
     collectSocials();
     return state;
   }
@@ -290,7 +435,6 @@
       const idx = +card.dataset.idx;
       if (e.target.matches('[data-del]')) {
         collect();
-        // Preserve id mapping: remove by rendered index
         const arr = listFor(wrapSel);
         arr.splice(idx, 1);
         render();
@@ -313,8 +457,12 @@
   function listFor(wrapSel) {
     return {
       '#servicesList': state.services,
+      '#processList': state.process,
+      '#statsList': state.stats,
       '#skillsList': state.skills,
       '#projectsList': state.projects,
+      '#testimonialsList': state.testimonials,
+      '#faqList': state.faq,
       '#socialsList': state.socials,
     }[wrapSel];
   }
@@ -322,14 +470,30 @@
   /* ---------- add buttons ---------- */
   function initEditors() {
     bindListEditor('#servicesList', collectServices, renderServices);
+    bindListEditor('#processList', collectProcess, renderProcess);
+    bindListEditor('#statsList', collectStats, renderStats);
     bindListEditor('#skillsList', collectSkills, renderSkills);
     bindListEditor('#projectsList', collectProjects, renderProjects);
+    bindListEditor('#testimonialsList', collectTestimonials, renderTestimonials);
+    bindListEditor('#faqList', collectFaq, renderFaq);
     bindListEditor('#socialsList', collectSocials, renderSocials);
 
     $('#addServiceBtn').addEventListener('click', () => {
       collectServices();
       state.services.push({ id: uid(), title: '', description: '' });
       renderServices();
+      dirty = true;
+    });
+    $('#addProcessBtn').addEventListener('click', () => {
+      collectProcess();
+      state.process.push({ id: uid(), title: '', description: '' });
+      renderProcess();
+      dirty = true;
+    });
+    $('#addStatBtn').addEventListener('click', () => {
+      collectStats();
+      state.stats.push({ id: uid(), value: 0, label: '' });
+      renderStats();
       dirty = true;
     });
     $('#addSkillGroupBtn').addEventListener('click', () => {
@@ -342,6 +506,18 @@
       collectProjects();
       state.projects.push({ id: uid(), title: '', description: '', image: '', technologies: [], demoUrl: '', codeUrl: '' });
       renderProjects();
+      dirty = true;
+    });
+    $('#addTestimonialBtn').addEventListener('click', () => {
+      collectTestimonials();
+      state.testimonials.push({ id: uid(), quote: '', name: '', role: '' });
+      renderTestimonials();
+      dirty = true;
+    });
+    $('#addFaqBtn').addEventListener('click', () => {
+      collectFaq();
+      state.faq.push({ id: uid(), question: '', answer: '' });
+      renderFaq();
       dirty = true;
     });
     $('#addSocialBtn').addEventListener('click', () => {
@@ -361,8 +537,10 @@
   const TITLES = {
     content: 'Home & About',
     services: 'Services',
+    process: 'How I Work & Stats',
     skills: 'Skills',
     projects: 'Projects',
+    faq: 'Testimonials & FAQ',
     contact: 'Contact & Socials',
     messages: 'Messages',
     settings: 'Settings',
