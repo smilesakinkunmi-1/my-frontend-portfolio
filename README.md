@@ -78,6 +78,42 @@ By default, contact-form messages are **stored in the admin dashboard** (Message
 - **While logged in:** use the **Settings** tab in the dashboard.
 - **Forgot password:** run `npm run create-admin` again — it overwrites the old credentials.
 
+## Putting this on GitHub
+
+The project is a ready-to-push Git repository (commit `568f9dc`, branch `main`).
+
+**Step 1 — Create an empty repository on GitHub**
+1. Go to [github.com/new](https://github.com/new)
+2. Repository name: e.g. `portfolio`
+3. Choose Public or Private
+4. **Do NOT** add a README, .gitignore or license (the project already has them)
+5. Click **Create repository**
+
+**Step 2 — Push the code**
+
+From a terminal in the project folder (on your computer, or here in the workspace):
+
+```bash
+./push-to-github.sh https://github.com/YOUR-USERNAME/portfolio.git
+```
+
+Or manually:
+
+```bash
+git remote add origin https://github.com/YOUR-USERNAME/portfolio.git
+git branch -M main
+git push -u origin main
+```
+
+**Authentication:** GitHub will ask for your username and a **Personal Access Token** (not your password):
+1. GitHub → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**
+2. Select only the new `portfolio` repository, grant **Contents: Read and write**
+3. Copy the token and use it as the password when pushing
+
+> Tip: if you have the GitHub CLI (`gh`) installed, `gh repo create portfolio --public --source=. --push` does everything in one command.
+
+**Note:** `data/admin.json` (your login), `.env` and `data/messages.json` are intentionally excluded from Git — never commit them. After cloning on a server, run `npm run create-admin` to set up login there.
+
 ## Deployment
 
 Works on any Node.js host (Railway, Render, Fly.io, a VPS, etc.):
