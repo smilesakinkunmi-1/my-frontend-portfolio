@@ -44,19 +44,31 @@ function ensureDataFiles() {
 ensureDataFiles();
 
 // Create the admin account from environment variables on first start.
-// Useful on hosts without a terminal (e.g. Render free tier).
+// Useful on hosts without a terminal (e.g. Railway / Render free tier).
+// Logs loudly when the configuration is incomplete so it can be fixed in the host's Variables tab.
 async function ensureAdminFromEnv() {
   if (fs.existsSync(ADMIN_FILE)) return;
   const u = String(process.env.ADMIN_USERNAME || '').trim().slice(0, 80);
   const p = String(process.env.ADMIN_PASSWORD || '');
-  if (u && p.length >= 10) {
-    writeJSON(ADMIN_FILE, { username: u, passwordHash: await bcrypt.hash(p, 12), createdAt: new Date().toISOString() });
-    console.log(`[setup] Admin account "${u}" created from environment variables.`);
+  if (!u && !p) {
+    console.warn('[setup] No admin account yet and ADMIN_USERNAME / ADMIN_PASSWORD env vars are not set.');
+    console.warn('[setup] → Add them in your host\'s Variables tab (password must be at least 10 characters), or run: npm run create-admin');
+    return;
   }
+  if (!u || !p) {
+    console.warn(`[setup] ADMIN_USERNAME and ADMIN_PASSWORD must BOTH be set (got ${u ? 'username' : 'no username'}, ${p ? 'password' : 'no password'}) — admin account NOT created.`);
+    return;
+  }
+  if (p.length < 10) {
+    console.warn(`[setup] ADMIN_PASSWORD is too short (${p.length} characters) — it must be at least 10 characters. Admin account NOT created.`);
+    return;
+  }
+  writeJSON(ADMIN_FILE, { username: u, passwordHash: await bcrypt.hash(p, 12), createdAt: new Date().toISOString() });
+  console.log(`[setup] ✓ Admin account "${u}" created from environment variables.`);
 }
 
 // Commit data/content.json to GitHub so published content survives redeploys
-// on hosts with ephemeral storage (e.g. Render free tier).
+// on hosts with ephemeral storage (e.g. Railway / Render free tiers).
 async function syncContentToGitHub() {
   const token = process.env.GIT_TOKEN;
   const repo = process.env.GIT_REPO;
@@ -143,6 +155,7 @@ function validateContent(input) {
       aboutInterests: Array.isArray(site.aboutInterests) ? site.aboutInterests.map(x => clean(x, 200)).filter(Boolean).slice(0, 30) : [],
       email: clean(site.email, 160),
       phone: clean(site.phone, 30),
+      whatsapp: clean(site.whatsapp, 30),
       certification: clean(site.certification, 300),
       location: clean(site.location, 160),
       availability: clean(site.availability, 300),
@@ -176,6 +189,7 @@ function validateContent(input) {
   if (!data.site.name) errors.push('Name is required.');
   if (data.site.email && !isEmail(data.site.email)) errors.push('Contact email is not a valid email address.');
   if (data.site.phone && !/^[+()\d.\s-]{5,25}$/.test(data.site.phone)) errors.push('Phone number contains invalid characters.');
+  if (data.site.whatsapp && !/^[+\d.\s-]{5,25}$/.test(data.site.whatsapp)) errors.push('WhatsApp number contains invalid characters.');
   for (const p of data.projects) {
     if (p.image && !isSafeUrl(p.image)) errors.push(`Project "${p.title}" has an invalid image URL.`);
     if (p.demoUrl && !isSafeUrl(p.demoUrl)) errors.push(`Project "${p.title}" has an invalid demo URL.`);
@@ -208,6 +222,15 @@ function requireAuth(req, res, next) {
 }
 
 // ---------- public API ----------
+app.get('/api/health', (req, res) => {
+  res.json({
+    ok: true,
+    adminConfigured: fs.existsSync(ADMIN_FILE),
+    adminEnvSet: !!(process.env.ADMIN_USERNAME && process.env.ADMIN_PASSWORD),
+    gitSync: !!(process.env.GIT_TOKEN && process.env.GIT_REPO),
+  });
+});
+
 app.get('/api/content', (req, res) => {
   res.json({ success: true, data: readJSON(CONTENT_FILE, {}) });
 });
@@ -225,7 +248,7 @@ app.post('/api/auth/login', loginLimiter, async (req, res) => {
   const password = String(req.body?.password || '');
   if (!username || !password) return res.status(400).json({ success: false, error: 'Username and password are required.' });
   const admin = readJSON(ADMIN_FILE, null);
-  if (!admin) return res.status(500).json({ success: false, error: 'Admin account not set up yet. Run: npm run create-admin (or set ADMIN_USERNAME & ADMIN_PASSWORD env vars)' });
+  if (!admin) return res.status(500).json({ success: false, error: 'Admin account not set up yet. Site owner: set ADMIN_USERNAME and ADMIN_PASSWORD (password ≥ 10 characters) in your host\'s Variables tab and redeploy — then check the deploy logs for "[setup] ✓ Admin account created".' });
   if (admin.username !== username) return res.status(401).json({ success: false, error: 'Invalid username or password.' });
   const ok = await bcrypt.compare(password, admin.passwordHash);
   if (!ok) return res.status(401).json({ success: false, error: 'Invalid username or password.' });
@@ -277,7 +300,7 @@ app.post('/api/publish', requireAuth, async (req, res) => {
       ? ' Also saved to GitHub — your host will auto-deploy the update.'
       : ' (Warning: GitHub sync failed — check the server logs.)';
   } else {
-    msg += ' (Tip: set GIT_TOKEN & GIT_REPO so published content survives redeploys on hosts like Render.)';
+    msg += ' (Tip: set GIT_TOKEN & GIT_REPO so published content survives redeploys on hosts like Railway.)';
   }
   res.json({ success: true, message: msg });
 });
@@ -349,9 +372,6 @@ app.get('*', (req, res) => {
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`Portfolio website running at http://localhost:${PORT}`);
     console.log(`Admin dashboard: http://localhost:${PORT}/admin`);
-    if (!fs.existsSync(ADMIN_FILE)) {
-      console.log('[setup] No admin account yet. Run: npm run create-admin (or set ADMIN_USERNAME & ADMIN_PASSWORD env vars).');
-    }
     if (!process.env.GIT_TOKEN) {
       console.log('[tip] GIT_TOKEN not set — published content will not be backed up to GitHub.');
     }

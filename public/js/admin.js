@@ -227,7 +227,7 @@
           <div>
             <label class="mini-label">Icon</label>
             <select data-f="icon">
-              ${['github', 'linkedin', 'x', 'mail', 'link'].map((ic) => `<option value="${ic}" ${s.icon === ic ? 'selected' : ''}>${ic}</option>`).join('')}
+              ${['github', 'linkedin', 'x', 'whatsapp', 'mail', 'link'].map((ic) => `<option value="${ic}" ${s.icon === ic ? 'selected' : ''}>${ic}</option>`).join('')}
             </select>
           </div>
           <div class="full">

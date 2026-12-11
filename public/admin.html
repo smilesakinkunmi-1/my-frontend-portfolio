@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Admin Dashboard — Portfolio</title>
+  <script>try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -28,7 +29,13 @@
       </div>
       <p class="form-status" id="loginStatus" role="alert"></p>
       <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Log In</button>
-      <a class="login-back" href="/">← Back to website</a>
+      <div class="login-foot">
+        <a href="/">← Back to website</a>
+        <button type="button" class="theme-toggle theme-toggle-sm" id="themeToggle" aria-label="Switch color theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1zm0-16a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1zm9 8a1 1 0 0 1 0 2h-1a1 1 0 1 1 0-2h1zM4 12a1 1 0 0 1 0 2H3a1 1 0 1 1 0-2h1zm14.95 6.364a1 1 0 0 1 0 1.414l-.707.707a1 1 0 0 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zM6.172 6.172a1 1 0 0 1 0 1.414l-.707.707A1 1 0 0 1 4.05 6.879l.707-.707a1 1 0 0 1 1.414 0zM18.364 6.172a1 1 0 0 1 1.414 0l.707.707a1 1 0 1 1-1.414 1.414l-.707-.707a1 1 0 0 1 0-1.414zM5.636 18.364a1 1 0 0 1 1.414 0l.707.707a1 1 0 0 1-1.414 1.414l-.707-.707a1 1 0 0 1 0-1.414z"/></svg>
+        </button>
+      </div>
     </form>
   </div>
 
@@ -46,7 +53,13 @@
         <button class="side-link" data-tab="settings">🔒 Settings</button>
       </nav>
       <div class="sidebar-foot">
-        <span id="whoami"></span>
+        <div class="sidebar-foot-row">
+          <span id="whoami"></span>
+          <button class="theme-toggle theme-toggle-sm" id="themeToggleSidebar" aria-label="Switch color theme" onclick="document.getElementById('themeToggle').click()">
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1zm0-16a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1zm9 8a1 1 0 0 1 0 2h-1a1 1 0 1 1 0-2h1zM4 12a1 1 0 0 1 0 2H3a1 1 0 1 1 0-2h1zm14.95 6.364a1 1 0 0 1 0 1.414l-.707.707a1 1 0 0 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zM6.172 6.172a1 1 0 0 1 0 1.414l-.707.707A1 1 0 0 1 4.05 6.879l.707-.707a1 1 0 0 1 1.414 0zM18.364 6.172a1 1 0 0 1 1.414 0l.707.707a1 1 0 1 1-1.414 1.414l-.707-.707a1 1 0 0 1 0-1.414zM5.636 18.364a1 1 0 0 1 1.414 0l.707.707a1 1 0 0 1-1.414 1.414l-.707-.707a1 1 0 0 1 0-1.414z"/></svg>
+          </button>
+        </div>
         <button class="btn btn-ghost btn-block" id="logoutBtn">Log out</button>
       </div>
     </aside>
@@ -154,6 +167,10 @@
               <input id="fPhone" data-site="phone" type="tel" maxlength="30" placeholder="e.g. 08153485954" />
             </div>
             <div class="field">
+              <label for="fWhatsapp">WhatsApp number <span class="hint">(international format, e.g. 2348153485954)</span></label>
+              <input id="fWhatsapp" data-site="whatsapp" type="tel" maxlength="30" placeholder="e.g. 2348153485954" />
+            </div>
+            <div class="field">
               <label for="fEmail">Contact email</label>
               <input id="fEmail" data-site="email" type="email" maxlength="160" placeholder="hello@example.com" />
             </div>
@@ -214,6 +231,7 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/js/theme.js"></script>
   <script src="/js/admin.js"></script>
 </body>
 </html>
