@@ -114,6 +114,56 @@ git push -u origin main
 
 **Note:** `data/admin.json` (your login), `.env` and `data/messages.json` are intentionally excluded from Git — never commit them. After cloning on a server, run `npm run create-admin` to set up login there.
 
+## Deployment — Render.com (recommended, step-by-step)
+
+This app needs a Node.js server (admin dashboard, contact form), so **Render** is a great free host. Follow these exact steps:
+
+### Step 1 — Create the service
+1. Go to **https://render.com** → **Get Started for Free** → **Sign up with GitHub**
+2. In the dashboard: **New +** → **Web Service**
+3. Choose **Build and deploy from a git repository** → **Next**
+4. Find **my-frontend-portfolio** → **Connect**
+   *(If it's not listed, click **Configure account** and give Render access to that repository)*
+
+### Step 2 — Settings
+- **Name:** `my-frontend-portfolio`
+- **Region:** Frankfurt (EU) *(closest to Lagos — any region works)*
+- **Branch:** `main`
+- **Runtime:** Node
+- **Build Command:** `npm install`
+- **Start Command:** `npm start`
+- **Instance Type:** **Free**
+
+### Step 3 — Environment variables (click + Add)
+| Key | Value |
+| --- | --- |
+| `NODE_ENV` | `production` |
+| `SESSION_SECRET` | `7ba4502f67238756cea475d0c3c66cc2bb1e2eb30ee20183a04d6e8429a3b80d` |
+| `ADMIN_USERNAME` | `admin` *(or another username)* |
+| `ADMIN_PASSWORD` | *(choose a strong password and type it here — 10+ characters)* |
+| `GIT_TOKEN` | *(see Step 3a)* |
+| `GIT_REPO` | `smilesakinkunmi-1/my-frontend-portfolio` |
+
+**Step 3a — GIT_TOKEN (keeps your edits safe):** Render's free tier erases saved files on every re-deploy. With this token, clicking **Publish** in your admin dashboard backs up your content to GitHub automatically. Create a token at **https://github.com/settings/personal-access-tokens/new**:
+- Repository access: **Only select repositories** → **my-frontend-portfolio**
+- Permissions → **Contents** → **Read and write** ← *the important one!*
+- Generate and paste the value here
+
+### Step 4 — Deploy
+1. Click **Create Web Service** and wait ~3 minutes for "Live"
+2. Your website: `https://my-frontend-portfolio.onrender.com`
+3. Your admin dashboard: `https://my-frontend-portfolio.onrender.com/admin` (log in with the ADMIN_USERNAME / ADMIN_PASSWORD you set)
+
+### Notes
+- **Netlify:** remove/unlink this repo from Netlify — it can only serve static files and would show a broken page. Render runs the full app.
+- **Contact messages:** they appear in the admin dashboard. For reliable delivery to your inbox, add Gmail SMTP (below). Recommended, since the free tier can clear stored messages on re-deploys.
+- **Cold starts:** free instances sleep after inactivity — the first visit of the day can take ~30 seconds. Render's paid plan ($7/mo) removes this.
+- **After every Publish:** the site updates on GitHub and Render re-deploys automatically (~1–2 minutes).
+
+### Gmail SMTP (optional, recommended)
+1. Google Account → Security → 2-Step Verification → **App passwords** → create one for "Mail"
+2. Add these env vars on Render: `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=465`, `SMTP_USER=your@gmail.com`, `SMTP_PASS=the-app-password`, `MAIL_TO=your@gmail.com`
+
 ## Deployment
 
 Works on any Node.js host (Railway, Render, Fly.io, a VPS, etc.):

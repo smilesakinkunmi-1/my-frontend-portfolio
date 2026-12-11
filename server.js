@@ -43,6 +43,79 @@ function ensureDataFiles() {
 }
 ensureDataFiles();
 
+// Create the admin account from environment variables on first start.
+// Useful on hosts without a terminal (e.g. Render free tier).
+async function ensureAdminFromEnv() {
+  if (fs.existsSync(ADMIN_FILE)) return;
+  const u = String(process.env.ADMIN_USERNAME || '').trim().slice(0, 80);
+  const p = String(process.env.ADMIN_PASSWORD || '');
+  if (u && p.length >= 10) {
+    writeJSON(ADMIN_FILE, { username: u, passwordHash: await bcrypt.hash(p, 12), createdAt: new Date().toISOString() });
+    console.log(`[setup] Admin account "${u}" created from environment variables.`);
+  }
+}
+
+// Commit data/content.json to GitHub so published content survives redeploys
+// on hosts with ephemeral storage (e.g. Render free tier).
+async function syncContentToGitHub() {
+  const token = process.env.GIT_TOKEN;
+  const repo = process.env.GIT_REPO;
+  if (!token || !repo) return false;
+  const [owner, name] = repo.split('/');
+  if (!owner || !name) return false;
+  const base = `https://api.github.com/repos/${owner}/${name}/contents/data/content.json`;
+  const headers = {
+    Authorization: `Bearer ${token}`,
+    Accept: 'application/vnd.github+json',
+    'User-Agent': 'portfolio-website',
+    'Content-Type': 'application/json',
+  };
+  const contentB64 = Buffer.from(fs.readFileSync(CONTENT_FILE, 'utf8')).toString('base64');
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const metaRes = await fetch(base, { headers });
+      let sha;
+      if (metaRes.ok) sha = (await metaRes.json()).sha;
+      const res = await fetch(base, {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify({
+          message: `content: publish ${new Date().toISOString()}`,
+          content: contentB64,
+          branch: process.env.GIT_BRANCH || 'main',
+          ...(sha ? { sha } : {}),
+        }),
+      });
+      if (res.ok) {
+        console.log('[github-sync] content.json committed to GitHub.');
+        return true;
+      }
+      console.error('[github-sync] attempt failed:', res.status, (await res.text()).slice(0, 300));
+    } catch (e) {
+      console.error('[github-sync] error:', e.message);
+    }
+  }
+  return false;
+}
+
+// Optional SMTP mailer for contact-form notifications (configured via env vars).
+function getMailer() {
+  if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) return null;
+  try {
+    const nodemailer = require('nodemailer');
+    const port = Number(process.env.SMTP_PORT || 587);
+    return nodemailer.createTransport({
+      host: process.env.SMTP_HOST,
+      port,
+      secure: port === 465,
+      auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+    });
+  } catch (e) {
+    console.error('[mail] nodemailer not available:', e.message);
+    return null;
+  }
+}
+
 const uid = () => crypto.randomUUID ? crypto.randomUUID() : 'id-' + Date.now() + '-' + Math.random().toString(16).slice(2, 8);
 const clean = (v, max = 2000) => String(v ?? '').trim().slice(0, max);
 const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
@@ -152,7 +225,7 @@ app.post('/api/auth/login', loginLimiter, async (req, res) => {
   const password = String(req.body?.password || '');
   if (!username || !password) return res.status(400).json({ success: false, error: 'Username and password are required.' });
   const admin = readJSON(ADMIN_FILE, null);
-  if (!admin) return res.status(500).json({ success: false, error: 'Admin account not set up yet. Run: npm run create-admin' });
+  if (!admin) return res.status(500).json({ success: false, error: 'Admin account not set up yet. Run: npm run create-admin (or set ADMIN_USERNAME & ADMIN_PASSWORD env vars)' });
   if (admin.username !== username) return res.status(401).json({ success: false, error: 'Invalid username or password.' });
   const ok = await bcrypt.compare(password, admin.passwordHash);
   if (!ok) return res.status(401).json({ success: false, error: 'Invalid username or password.' });
@@ -191,13 +264,22 @@ app.put('/api/draft', requireAuth, (req, res) => {
   res.json({ success: true, message: 'Draft saved.' });
 });
 
-app.post('/api/publish', requireAuth, (req, res) => {
+app.post('/api/publish', requireAuth, async (req, res) => {
   const draft = readJSON(DRAFT_FILE, null);
   if (!draft) return res.status(400).json({ success: false, error: 'No draft to publish.' });
   const { errors } = validateContent(draft);
   if (errors.length) return res.status(400).json({ success: false, error: 'Draft has errors: ' + errors.join(' '), errors });
   writeJSON(CONTENT_FILE, draft);
-  res.json({ success: true, message: 'Published! Your changes are now live on the website.' });
+  let msg = 'Published! Your changes are now live on the website.';
+  if (process.env.GIT_TOKEN && process.env.GIT_REPO) {
+    const synced = await syncContentToGitHub();
+    msg += synced
+      ? ' Also saved to GitHub — your host will auto-deploy the update.'
+      : ' (Warning: GitHub sync failed — check the server logs.)';
+  } else {
+    msg += ' (Tip: set GIT_TOKEN & GIT_REPO so published content survives redeploys on hosts like Render.)';
+  }
+  res.json({ success: true, message: msg });
 });
 
 app.post('/api/reset-draft', requireAuth, (req, res) => {
@@ -237,8 +319,19 @@ app.post('/api/contact', contactLimiter, (req, res) => {
   const msgs = readJSON(MESSAGES_FILE, []);
   msgs.push({ id: uid(), name, email, subject, message, read: false, createdAt: new Date().toISOString() });
   writeJSON(MESSAGES_FILE, msgs);
-  // NOTE: Email delivery is intentionally not wired up by default.
-  // Messages are stored and visible in the admin dashboard. See README "Email setup".
+
+  // Optional: forward the message to your inbox (configure SMTP_* + MAIL_TO env vars)
+  const mailer = getMailer();
+  if (mailer) {
+    mailer.sendMail({
+      from: process.env.MAIL_FROM || process.env.SMTP_USER,
+      to: process.env.MAIL_TO || process.env.SMTP_USER,
+      subject: `Portfolio contact${subject ? ': ' + subject : ''}`,
+      text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
+    }).then(() => console.log('[mail] contact message forwarded by email.'))
+      .catch((e) => console.error('[mail] send failed:', e.message));
+  }
+
   res.json({ success: true, message: 'Thank you! Your message has been sent. I will get back to you soon.' });
 });
 
@@ -251,10 +344,16 @@ app.get('*', (req, res) => {
 });
 
 // ---------- start ----------
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`Portfolio website running at http://localhost:${PORT}`);
-  console.log(`Admin dashboard: http://localhost:${PORT}/admin`);
-  if (!fs.existsSync(ADMIN_FILE)) {
-    console.log('[setup] No admin account found yet. Run: npm run create-admin');
-  }
-});
+(async () => {
+  await ensureAdminFromEnv();
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Portfolio website running at http://localhost:${PORT}`);
+    console.log(`Admin dashboard: http://localhost:${PORT}/admin`);
+    if (!fs.existsSync(ADMIN_FILE)) {
+      console.log('[setup] No admin account yet. Run: npm run create-admin (or set ADMIN_USERNAME & ADMIN_PASSWORD env vars).');
+    }
+    if (!process.env.GIT_TOKEN) {
+      console.log('[tip] GIT_TOKEN not set — published content will not be backed up to GitHub.');
+    }
+  });
+})();

@@ -18,23 +18,83 @@
     "availability": "Open to projects & opportunities"
   },
   "services": [
-    { "id": "svc-1", "title": "Responsive Website & Web App Development", "description": "Complete websites and web applications that look great and work smoothly on phones, tablets and desktops." },
-    { "id": "svc-2", "title": "UI Implementation from Designs", "description": "Pixel-faithful, responsive implementation of Figma, Adobe XD or other designs into clean HTML, CSS and JavaScript." },
-    { "id": "svc-3", "title": "Frontend Development & Interactive Interfaces", "description": "Modern, interactive user interfaces with React, Vue or vanilla JavaScript — fast, accessible and delightful to use." },
-    { "id": "svc-4", "title": "Backend Development & API Integration", "description": "Reliable server-side features and REST APIs with Node.js, Python or PHP, plus integration with third-party services." },
-    { "id": "svc-5", "title": "Database Design & Integration", "description": "Well-structured databases (SQL & NoSQL) with secure, efficient data access layers for your application." },
-    { "id": "svc-6", "title": "Authentication & User Accounts", "description": "Secure sign-up, login, password reset and user account features with proper session and token handling." },
-    { "id": "svc-7", "title": "E-commerce & Payment Integrations", "description": "Online stores, checkout flows and payment gateway integrations (Stripe, Paystack, Flutterwave and more)." },
-    { "id": "svc-8", "title": "Content Management Systems", "description": "WordPress, headless CMS or custom admin panels so you can update your content without a developer." },
-    { "id": "svc-9", "title": "Maintenance, Updates & Performance", "description": "Ongoing updates, speed optimisation, SEO basics and reliability improvements for existing websites." },
-    { "id": "svc-10", "title": "Accessibility, Testing & Bug Fixes", "description": "WCAG-conscious accessibility improvements, thorough testing and fast, careful bug fixing." },
-    { "id": "svc-11", "title": "Deployment & Ongoing Support", "description": "Hosting setup, CI/CD, domain & SSL configuration, plus friendly ongoing support after launch." }
+    {
+      "id": "svc-1",
+      "title": "Responsive Website & Web App Development",
+      "description": "Complete websites and web applications that look great and work smoothly on phones, tablets and desktops."
+    },
+    {
+      "id": "svc-2",
+      "title": "UI Implementation from Designs",
+      "description": "Pixel-faithful, responsive implementation of Figma, Adobe XD or other designs into clean HTML, CSS and JavaScript."
+    },
+    {
+      "id": "svc-3",
+      "title": "Frontend Development & Interactive Interfaces",
+      "description": "Modern, interactive user interfaces with React, Vue or vanilla JavaScript — fast, accessible and delightful to use."
+    },
+    {
+      "id": "svc-4",
+      "title": "Backend Development & API Integration",
+      "description": "Reliable server-side features and REST APIs with Node.js, Python or PHP, plus integration with third-party services."
+    },
+    {
+      "id": "svc-5",
+      "title": "Database Design & Integration",
+      "description": "Well-structured databases (SQL & NoSQL) with secure, efficient data access layers for your application."
+    },
+    {
+      "id": "svc-6",
+      "title": "Authentication & User Accounts",
+      "description": "Secure sign-up, login, password reset and user account features with proper session and token handling."
+    },
+    {
+      "id": "svc-7",
+      "title": "E-commerce & Payment Integrations",
+      "description": "Online stores, checkout flows and payment gateway integrations (Stripe, Paystack, Flutterwave and more)."
+    },
+    {
+      "id": "svc-8",
+      "title": "Content Management Systems",
+      "description": "WordPress, headless CMS or custom admin panels so you can update your content without a developer."
+    },
+    {
+      "id": "svc-9",
+      "title": "Maintenance, Updates & Performance",
+      "description": "Ongoing updates, speed optimisation, SEO basics and reliability improvements for existing websites."
+    },
+    {
+      "id": "svc-10",
+      "title": "Accessibility, Testing & Bug Fixes",
+      "description": "WCAG-conscious accessibility improvements, thorough testing and fast, careful bug fixing."
+    },
+    {
+      "id": "svc-11",
+      "title": "Deployment & Ongoing Support",
+      "description": "Hosting setup, CI/CD, domain & SSL configuration, plus friendly ongoing support after launch."
+    }
   ],
   "skills": [
-    { "id": "sk-1", "category": "Programming Languages", "items": [] },
-    { "id": "sk-2", "category": "Frameworks & Libraries", "items": [] },
-    { "id": "sk-3", "category": "Platforms & CMS", "items": [] },
-    { "id": "sk-4", "category": "Tools & DevOps", "items": [] }
+    {
+      "id": "sk-1",
+      "category": "Programming Languages",
+      "items": []
+    },
+    {
+      "id": "sk-2",
+      "category": "Frameworks & Libraries",
+      "items": []
+    },
+    {
+      "id": "sk-3",
+      "category": "Platforms & CMS",
+      "items": []
+    },
+    {
+      "id": "sk-4",
+      "category": "Tools & DevOps",
+      "items": []
+    }
   ],
   "projects": [
     {
