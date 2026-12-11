@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Dashboard — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/admin.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230f172a'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>⚙</text></svg>" />
+</head>
+<body>
+  <!-- ===== LOGIN ===== -->
+  <div class="login-wrap" id="loginView">
+    <form class="login-card" id="loginForm" novalidate>
+      <div class="login-logo">⚙️</div>
+      <h1>Admin Dashboard</h1>
+      <p class="login-sub">Log in to edit your portfolio website.</p>
+      <div class="field">
+        <label for="loginUser">Username</label>
+        <input id="loginUser" name="username" type="text" autocomplete="username" required maxlength="80" />
+      </div>
+      <div class="field">
+        <label for="loginPass">Password</label>
+        <input id="loginPass" name="password" type="password" autocomplete="current-password" required />
+      </div>
+      <p class="form-status" id="loginStatus" role="alert"></p>
+      <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Log In</button>
+      <a class="login-back" href="/">← Back to website</a>
+    </form>
+  </div>
+
+  <!-- ===== DASHBOARD ===== -->
+  <div class="dash" id="dashView" hidden>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">⚙️ <span>Portfolio Admin</span></div>
+      <nav class="sidebar-nav" aria-label="Dashboard sections">
+        <button class="side-link active" data-tab="content">🏠 Home &amp; About</button>
+        <button class="side-link" data-tab="services">🛠 Services</button>
+        <button class="side-link" data-tab="skills">🧩 Skills</button>
+        <button class="side-link" data-tab="projects">📁 Projects</button>
+        <button class="side-link" data-tab="contact">✉️ Contact &amp; Socials</button>
+        <button class="side-link" data-tab="messages">💬 Messages <span class="badge" id="msgBadge" hidden>0</span></button>
+        <button class="side-link" data-tab="settings">🔒 Settings</button>
+      </nav>
+      <div class="sidebar-foot">
+        <span id="whoami"></span>
+        <button class="btn btn-ghost btn-block" id="logoutBtn">Log out</button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle sidebar">☰</button>
+        <h1 id="tabTitle">Home &amp; About</h1>
+        <div class="topbar-actions">
+          <button class="btn btn-outline" id="previewBtn">Preview Draft</button>
+          <button class="btn btn-outline" id="resetBtn">Reset Draft</button>
+          <button class="btn btn-secondary" id="saveBtn">Save Draft</button>
+          <button class="btn btn-primary" id="publishBtn">Publish</button>
+        </div>
+      </header>
+
+      <div class="status-banner" id="statusBanner" hidden></div>
+
+      <main class="content">
+        <!-- HOME & ABOUT -->
+        <section class="tab-panel" id="tab-content">
+          <div class="card">
+            <h2>Home — Introduction</h2>
+            <div class="field">
+              <label for="fName">Your name *</label>
+              <input id="fName" data-site="name" type="text" maxlength="120" placeholder="[Your Name]" />
+            </div>
+            <div class="field">
+              <label for="fHeadline">Headline</label>
+              <input id="fHeadline" data-site="headline" type="text" maxlength="300" placeholder="Web Developer — I build fast, responsive websites & web applications" />
+            </div>
+            <div class="field">
+              <label for="fBio">Short bio</label>
+              <textarea id="fBio" data-site="bio" rows="4" maxlength="2000" placeholder="A short introduction shown on the home page…"></textarea>
+            </div>
+            <div class="field">
+              <label for="fAvailability">Availability line</label>
+              <input id="fAvailability" data-site="availability" type="text" maxlength="300" placeholder="Available for freelance projects & full-time roles" />
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>About</h2>
+            <div class="field">
+              <label for="fBackground">Background</label>
+              <textarea id="fBackground" data-site="aboutBackground" rows="5" maxlength="3000" placeholder="Where you started, what you enjoy building, the kind of work you do…"></textarea>
+            </div>
+            <div class="field">
+              <label for="fApproach">Approach</label>
+              <textarea id="fApproach" data-site="aboutApproach" rows="5" maxlength="3000" placeholder="How you work with clients and what you value…"></textarea>
+            </div>
+            <div class="field">
+              <label for="fCertification">Certification</label>
+              <input id="fCertification" data-site="certification" type="text" maxlength="300" placeholder="e.g. Certified in Frontend Web Development at DANQEL DIGITAL INSTITUTE" />
+            </div>
+            <div class="field">
+              <label>Areas of interest <span class="hint">(one per line)</span></label>
+              <textarea id="fInterests" rows="4" maxlength="2000" placeholder="Responsive, mobile-first websites&#10;Clean, accessible user interfaces&#10;Fast, secure backend APIs"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section class="tab-panel" id="tab-services" hidden>
+          <div class="card">
+            <div class="card-head">
+              <h2>Services</h2>
+              <button class="btn btn-primary" id="addServiceBtn">+ Add Service</button>
+            </div>
+            <p class="hint">Add, edit or remove any service. Delete anything that doesn't match what you offer.</p>
+            <div class="list-editor" id="servicesList"></div>
+          </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section class="tab-panel" id="tab-skills" hidden>
+          <div class="card">
+            <div class="card-head">
+              <h2>Skills &amp; Technologies</h2>
+              <button class="btn btn-primary" id="addSkillGroupBtn">+ Add Category</button>
+            </div>
+            <p class="hint">Group skills by category (e.g. Programming Languages, Frameworks, Tools).</p>
+            <div class="list-editor" id="skillsList"></div>
+          </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section class="tab-panel" id="tab-projects" hidden>
+          <div class="card">
+            <div class="card-head">
+              <h2>Projects</h2>
+              <button class="btn btn-primary" id="addProjectBtn">+ Add Project</button>
+            </div>
+            <p class="hint">Each project needs a title, short description, image URL, technologies and links.</p>
+            <div class="list-editor" id="projectsList"></div>
+          </div>
+        </section>
+
+        <!-- CONTACT & SOCIALS -->
+        <section class="tab-panel" id="tab-contact" hidden>
+          <div class="card">
+            <h2>Contact Details</h2>
+            <div class="field">
+              <label for="fPhone">Phone number</label>
+              <input id="fPhone" data-site="phone" type="tel" maxlength="30" placeholder="e.g. 08153485954" />
+            </div>
+            <div class="field">
+              <label for="fEmail">Contact email</label>
+              <input id="fEmail" data-site="email" type="email" maxlength="160" placeholder="hello@example.com" />
+            </div>
+            <div class="field">
+              <label for="fLocation">Location</label>
+              <input id="fLocation" data-site="location" type="text" maxlength="160" placeholder="[Your City, Country]" />
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h2>Social Links</h2>
+              <button class="btn btn-primary" id="addSocialBtn">+ Add Link</button>
+            </div>
+            <div class="list-editor" id="socialsList"></div>
+          </div>
+        </section>
+
+        <!-- MESSAGES -->
+        <section class="tab-panel" id="tab-messages" hidden>
+          <div class="card">
+            <div class="card-head">
+              <h2>Contact Messages</h2>
+              <button class="btn btn-outline" id="refreshMsgsBtn">Refresh</button>
+            </div>
+            <div class="list-editor" id="messagesList"><p class="hint">Loading messages…</p></div>
+          </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="tab-panel" id="tab-settings" hidden>
+          <div class="card">
+            <h2>Change Password</h2>
+            <div class="field">
+              <label for="curPass">Current password</label>
+              <input id="curPass" type="password" autocomplete="current-password" />
+            </div>
+            <div class="field">
+              <label for="newPass">New password (min 10 characters)</label>
+              <input id="newPass" type="password" autocomplete="new-password" />
+            </div>
+            <div class="field">
+              <label for="confPass">Confirm new password</label>
+              <input id="confPass" type="password" autocomplete="new-password" />
+            </div>
+            <p class="form-status" id="pwStatus" role="status"></p>
+            <button class="btn btn-primary" id="changePwBtn">Update Password</button>
+          </div>
+          <div class="card">
+            <h2>How publishing works</h2>
+            <p class="hint">
+              <strong>Save Draft</strong> stores your edits privately. <strong>Preview Draft</strong> shows how they will look.
+              <strong>Publish</strong> makes them live for all visitors. <strong>Reset Draft</strong> discards unpublished changes.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+{
+  "site": {
+    "name": "AKINKUNMI DANIEL ADURAGBEMI",
+    "headline": "Frontend Web Developer — I build responsive, modern websites & web applications",
+    "bio": "I'm a web developer certified in Frontend Web Development at DANQEL DIGITAL INSTITUTE. I build clean, responsive and user-friendly websites and web applications — and I'd love to help bring your idea online.",
+    "aboutBackground": "I'm Akinkunmi Daniel Aduragbemi, a web developer certified in Frontend Web Development at DANQEL DIGITAL INSTITUTE. I build clean, responsive and user-friendly websites that help people and businesses look good online.\n\nThis space is yours — edit it in the admin dashboard to share more about your background, your journey into web development, and the kinds of projects you enjoy working on.",
+    "aboutApproach": "This space is editable — describe your approach in the admin dashboard. Share how you like to work with clients, what you value in a project (for example clear communication, clean design, timely delivery), and what people can expect when they work with you.",
+    "aboutInterests": [
+      "Frontend web development",
+      "Responsive, user-friendly design",
+      "Clean, maintainable code",
+      "Learning and growing as a developer"
+    ],
+    "email": "Smilesakinkunmi@gmail.com",
+    "phone": "08153485954",
+    "certification": "Certified in Frontend Web Development at DANQEL DIGITAL INSTITUTE",
+    "location": "",
+    "availability": "Open to projects & opportunities"
+  },
+  "services": [
+    { "id": "svc-1", "title": "Responsive Website & Web App Development", "description": "Complete websites and web applications that look great and work smoothly on phones, tablets and desktops." },
+    { "id": "svc-2", "title": "UI Implementation from Designs", "description": "Pixel-faithful, responsive implementation of Figma, Adobe XD or other designs into clean HTML, CSS and JavaScript." },
+    { "id": "svc-3", "title": "Frontend Development & Interactive Interfaces", "description": "Modern, interactive user interfaces with React, Vue or vanilla JavaScript — fast, accessible and delightful to use." },
+    { "id": "svc-4", "title": "Backend Development & API Integration", "description": "Reliable server-side features and REST APIs with Node.js, Python or PHP, plus integration with third-party services." },
+    { "id": "svc-5", "title": "Database Design & Integration", "description": "Well-structured databases (SQL & NoSQL) with secure, efficient data access layers for your application." },
+    { "id": "svc-6", "title": "Authentication & User Accounts", "description": "Secure sign-up, login, password reset and user account features with proper session and token handling." },
+    { "id": "svc-7", "title": "E-commerce & Payment Integrations", "description": "Online stores, checkout flows and payment gateway integrations (Stripe, Paystack, Flutterwave and more)." },
+    { "id": "svc-8", "title": "Content Management Systems", "description": "WordPress, headless CMS or custom admin panels so you can update your content without a developer." },
+    { "id": "svc-9", "title": "Maintenance, Updates & Performance", "description": "Ongoing updates, speed optimisation, SEO basics and reliability improvements for existing websites." },
+    { "id": "svc-10", "title": "Accessibility, Testing & Bug Fixes", "description": "WCAG-conscious accessibility improvements, thorough testing and fast, careful bug fixing." },
+    { "id": "svc-11", "title": "Deployment & Ongoing Support", "description": "Hosting setup, CI/CD, domain & SSL configuration, plus friendly ongoing support after launch." }
+  ],
+  "skills": [
+    { "id": "sk-1", "category": "Programming Languages", "items": [] },
+    { "id": "sk-2", "category": "Frameworks & Libraries", "items": [] },
+    { "id": "sk-3", "category": "Platforms & CMS", "items": [] },
+    { "id": "sk-4", "category": "Tools & DevOps", "items": [] }
+  ],
+  "projects": [
+    {
+      "id": "prj-1",
+      "title": "[Your Project Here] — Project One",
+      "description": "Clearly marked placeholder. Open the admin dashboard, edit or delete this card, and add your real project with a short description, image and links.",
+      "image": "https://picsum.photos/seed/portfolio1/800/500",
+      "technologies": [],
+      "demoUrl": "",
+      "codeUrl": ""
+    },
+    {
+      "id": "prj-2",
+      "title": "[Your Project Here] — Project Two",
+      "description": "Clearly marked placeholder. Open the admin dashboard, edit or delete this card, and add your real project with a short description, image and links.",
+      "image": "https://picsum.photos/seed/portfolio2/800/500",
+      "technologies": [],
+      "demoUrl": "",
+      "codeUrl": ""
+    },
+    {
+      "id": "prj-3",
+      "title": "[Your Project Here] — Project Three",
+      "description": "Clearly marked placeholder. Open the admin dashboard, edit or delete this card, and add your real project with a short description, image and links.",
+      "image": "https://picsum.photos/seed/portfolio3/800/500",
+      "technologies": [],
+      "demoUrl": "",
+      "codeUrl": ""
+    }
+  ],
+  "socials": []
+}

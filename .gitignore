@@ -1,0 +1,7 @@
+node_modules/
+.env
+data/admin.json
+data/messages.json
+data/draft.json
+*.log
+.DS_Store

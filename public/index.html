@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AKINKUNMI DANIEL ADURAGBEMI — Web Developer</title>
+  <meta name="description" content="Portfolio of Akinkunmi Daniel Aduragbemi, web developer certified in Frontend Web Development at DANQEL DIGITAL INSTITUTE. Responsive websites, web applications, frontend & backend development." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%234f46e5'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>&lt;/&gt;</text></svg>" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="#top" class="brand" id="brandName">ADURAGBEMI<span class="brand-dot">.</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#contact" class="nav-link nav-cta">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HOME -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="hero-badges">
+            <p class="hero-badge" id="heroAvailability">● Open to projects &amp; opportunities</p>
+            <p class="hero-badge cert-badge" id="heroCert">🎓 <span id="heroCertText">Certified in Frontend Web Development at DANQEL DIGITAL INSTITUTE</span></p>
+          </div>
+          <h1 id="heroName">Hi, I'm AKINKUNMI DANIEL ADURAGBEMI</h1>
+          <p class="hero-headline" id="heroHeadline">Frontend Web Developer — I build responsive, modern websites &amp; web applications</p>
+          <p class="hero-bio" id="heroBio">I'm a web developer certified in Frontend Web Development at DANQEL DIGITAL INSTITUTE. I build clean, responsive and user-friendly websites and web applications — and I'd love to help bring your idea online.</p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View My Work</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+          </div>
+          <div class="hero-socials" id="heroSocials" aria-label="Social links"></div>
+        </div>
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="code-card">
+            <div class="code-card-bar"><span></span><span></span><span></span><em>developer.js</em></div>
+            <pre><code><span class="k">const</span> developer = {
+  name: <span class="s" id="codeName">"AKINKUNMI DANIEL ADURAGBEMI"</span>,
+  role: <span class="s">"Frontend Web Developer"</span>,
+  certified: <span class="s">"DANQEL DIGITAL INSTITUTE"</span>,
+  hireable: <span class="k">true</span>
+};</code></pre>
+          </div>
+          <div class="hero-blob"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="container">
+        <p class="section-eyebrow reveal">About Me</p>
+        <h2 class="section-title reveal">A little about who I am</h2>
+        <div class="about-grid">
+          <div class="about-card reveal">
+            <h3>Background</h3>
+            <p id="aboutBackground">I'm Akinkunmi Daniel Aduragbemi, a web developer certified in Frontend Web Development at DANQEL DIGITAL INSTITUTE. I build clean, responsive and user-friendly websites that help people and businesses look good online.</p>
+          </div>
+          <div class="about-card reveal">
+            <h3>My Approach</h3>
+            <p id="aboutApproach">This space is editable — describe your approach in the admin dashboard.</p>
+          </div>
+          <div class="about-card cert-card reveal" id="aboutCertCard">
+            <h3>🎓 Certification</h3>
+            <p id="aboutCert">Certified in Frontend Web Development at DANQEL DIGITAL INSTITUTE</p>
+          </div>
+          <div class="about-card reveal">
+            <h3>Areas of Interest</h3>
+            <ul class="interest-list" id="aboutInterests"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section section-alt">
+      <div class="container">
+        <p class="section-eyebrow reveal">What I Do</p>
+        <h2 class="section-title reveal">Services</h2>
+        <p class="section-sub reveal">Everything you need to launch and grow online — all editable from the admin dashboard.</p>
+        <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+      <div class="container">
+        <p class="section-eyebrow reveal">My Toolkit</p>
+        <h2 class="section-title reveal">Skills &amp; Technologies</h2>
+        <p class="section-sub reveal">Languages, frameworks, platforms and tools I work with.</p>
+        <div class="skills-grid" id="skillsGrid"></div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <p class="section-eyebrow reveal">Selected Work</p>
+        <h2 class="section-title reveal">Projects</h2>
+        <p class="section-sub reveal">A selection of projects I've built. Replace these placeholders with your own work in the admin dashboard.</p>
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="container">
+        <p class="section-eyebrow reveal">Contact</p>
+        <h2 class="section-title reveal">Let's build something great together</h2>
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <p>Have a project in mind, a question, or just want to say hello? Call or email me — or send a message using the form.</p>
+            <div class="contact-buttons">
+              <a class="btn btn-primary" id="callBtn" href="tel:08153485954">📞 Call Me</a>
+              <a class="btn btn-outline" id="emailBtn" href="mailto:Smilesakinkunmi@gmail.com">✉️ Email Me</a>
+            </div>
+            <ul class="contact-details">
+              <li id="contactPhoneRow"><strong>Phone</strong><a id="contactPhone" href="tel:08153485954">08153485954</a></li>
+              <li><strong>Email</strong><a id="contactEmail" href="mailto:Smilesakinkunmi@gmail.com">Smilesakinkunmi@gmail.com</a></li>
+              <li id="contactLocationRow" hidden><strong>Location</strong><span id="contactLocation"></span></li>
+              <li id="contactAvailabilityRow"><strong>Availability</strong><span id="contactAvailability">Open to projects &amp; opportunities</span></li>
+            </ul>
+            <div class="hero-socials" id="contactSocials" aria-label="Social links"></div>
+          </div>
+          <form class="contact-form reveal" id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="cfName">Your name *</label>
+                <input id="cfName" name="name" type="text" required maxlength="120" autocomplete="name" />
+              </div>
+              <div class="field">
+                <label for="cfEmail">Your email *</label>
+                <input id="cfEmail" name="email" type="email" required maxlength="160" autocomplete="email" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="cfSubject">Subject</label>
+              <input id="cfSubject" name="subject" type="text" maxlength="200" />
+            </div>
+            <div class="field">
+              <label for="cfMessage">Message *</label>
+              <textarea id="cfMessage" name="message" rows="5" required maxlength="5000"></textarea>
+            </div>
+            <p class="form-status" id="contactStatus" role="status" aria-live="polite"></p>
+            <button type="submit" class="btn btn-primary btn-block" id="contactSubmit">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> <span id="footerName">AKINKUNMI DANIEL ADURAGBEMI</span>. Built with care.</p>
+      <a href="#top" class="back-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/js/main.js"></script>
+</body>
+</html>
